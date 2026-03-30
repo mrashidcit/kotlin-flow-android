@@ -15,7 +15,7 @@ The goal is to help Android developers understand **Kotlin Coroutines Flow** fro
 
 You will learn how to use Flow in:
 
-* MVVM Architecture
+* MVI Architecture
 * Repository Pattern
 * Room Database
 * Retrofit APIs
@@ -84,7 +84,7 @@ You will learn how to use Flow in:
 
 ## 🟣 Section 06 — Android Architecture
 
-* Flow with MVVM
+* Flow with MVI
 * Repository Pattern
 * Room Database
 * Retrofit Integration
@@ -131,7 +131,7 @@ You will learn how to use Flow in:
 * Coroutines & Flow
 * Android SDK
 * Jetpack Components
-* MVVM Architecture
+* MVI Architecture
 * Room Database
 * Retrofit
 * Jetpack Compose

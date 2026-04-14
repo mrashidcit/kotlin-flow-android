@@ -1,6 +1,7 @@
 package com.rashid.saleem.kotlinflow
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -11,11 +12,33 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.lifecycleScope
 import com.rashid.saleem.kotlinflow.ui.theme.KotlinFlowAndroidTheme
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
+
+    private val TAG = "MainActivity"
+
+    fun getNumbers(): Flow<Int> {
+        return flow {
+            emit(1)
+            emit(2)
+            emit(3)
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        lifecycleScope.launch {
+            getNumbers().collect { value ->
+                Log.d(TAG, "onCreate: $value")
+            }
+        }
+
         enableEdgeToEdge()
         setContent {
             KotlinFlowAndroidTheme {

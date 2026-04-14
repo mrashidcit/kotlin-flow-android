@@ -23,4 +23,5 @@ local.properties
 /.idea/studiobot.xml
 /.idea/vcs.xml
 /.idea/misc.xml
-/.ides/.name
+/.idea/.name
+/.idea/deviceManager.xml

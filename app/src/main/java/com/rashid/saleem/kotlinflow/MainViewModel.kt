@@ -4,27 +4,37 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rashid.saleem.kotlinflow.data.ChatRepository
+import com.rashid.saleem.kotlinflow.data.CounterRepository
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.retry
 import kotlinx.coroutines.launch
+import java.util.concurrent.TimeoutException
 
 class MainViewModel: ViewModel() {
 
     private val TAG = "MainViewModel"
 
     val repository = ChatRepository()
+    val counterRepository = CounterRepository()
 
     init {
 
-        repository
-            .messagesLiveData
-            .observeForever { msg ->
-                Log.d(TAG, "liveData: $msg")
-            }
-
         viewModelScope.launch {
-            repository
-                .messagesFlow
-                .collect { msg ->
-                    Log.d(TAG, "flow: $msg")
+            counterRepository
+                .getCounter()
+                .retry(3) { ex ->
+                    Log.d(TAG, "counter: Retry")
+                    ex is TimeoutException
+                }
+                .catch { ex ->
+                    Log.e(TAG, ex.message, ex)
+                    emit(-1)
+                }
+                .collect { value ->
+                    Log.d(TAG, "counter: $value")
+
                 }
         }
 

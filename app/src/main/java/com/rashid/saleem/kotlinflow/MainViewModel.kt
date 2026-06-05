@@ -8,6 +8,7 @@ import com.rashid.saleem.kotlinflow.data.CounterRepository
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.retry
 import kotlinx.coroutines.launch
 import java.util.concurrent.TimeoutException
@@ -21,6 +22,7 @@ class MainViewModel: ViewModel() {
 
     init {
 
+        /**
         viewModelScope.launch {
             counterRepository
                 .getCounter()
@@ -37,8 +39,33 @@ class MainViewModel: ViewModel() {
 
                 }
         }
+        */
 
     }
+
+    fun button1OnClick() = viewModelScope.launch {
+        counterRepository
+            .getCounter()
+            .onCompletion {
+                Log.d(TAG, "button1OnClick: onCompletion")
+            }
+            .collect { value ->
+                Log.d(TAG, "button1OnClick: $value")
+            }
+    }
+
+    fun button2OnClick() = viewModelScope.launch {
+        counterRepository
+            .getCounter()
+            .onCompletion {
+                Log.d(TAG, "button2OnClick: onCompletion")
+            }
+            .collect { value ->
+                Log.d(TAG, "button2OnClick: $value")
+            }
+    }
+
+
 
 
     fun fetchMessages() = viewModelScope.launch {

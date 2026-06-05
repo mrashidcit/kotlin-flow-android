@@ -1,5 +1,6 @@
 package com.rashid.saleem.kotlinflow.data
 
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.flow
@@ -12,13 +13,8 @@ class CounterRepository {
 
         for (i in 1..5) {
 
-            if (i == 3) {
-                throw TimeoutException("Unable to load data.")
-            } else {
-                emit(i)
-            }
-
-
+            delay(1000L)
+            emit(i)
         }
 
     }

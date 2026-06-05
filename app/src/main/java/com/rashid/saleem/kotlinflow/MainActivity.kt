@@ -6,13 +6,20 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
 import com.rashid.saleem.kotlinflow.ui.theme.KotlinFlowAndroidTheme
 import kotlinx.coroutines.flow.Flow
@@ -49,8 +56,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             KotlinFlowAndroidTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
+                    MainView(
+                        button1OnClick = { viewModel.button1OnClick() },
+                        button2OnClick = { viewModel.button2OnClick() },
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -60,17 +68,41 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
+fun MainView(
+    button1OnClick: () -> Unit,
+    button2OnClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Button(
+            onClick = button1OnClick
+        ) {
+            Text("Button 1")
+        }
+        Spacer(modifier = Modifier.height(10.dp))
+
+        Button(
+            onClick = button2OnClick
+        ) {
+            Text("Button 2")
+        }
+
+
+
+    }
 }
 
 @Preview(showBackground = true)
 @Composable
-fun GreetingPreview() {
+fun MainViewPreview() {
     KotlinFlowAndroidTheme {
-        Greeting("Android")
+        MainView(
+            button1OnClick = { },
+            button2OnClick = { }
+        )
     }
 }

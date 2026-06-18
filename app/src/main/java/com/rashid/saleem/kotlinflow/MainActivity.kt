@@ -16,6 +16,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -54,11 +56,39 @@ class MainActivity : ComponentActivity() {
 
         enableEdgeToEdge()
         setContent {
+
+            val scope = rememberCoroutineScope()
+
+
+//            LaunchedEffect(true) {
+//
+//                viewModel.stateFlow.collect { user ->
+//                    Log.d(TAG, "collect1: User = $user")
+//                }
+//
+//            }
+
+            LaunchedEffect(true) {
+                viewModel.events.collect { event ->
+                    Log.d(TAG, "collect1: $event")
+                }
+            }
+
             KotlinFlowAndroidTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     MainView(
-                        button1OnClick = { viewModel.button1OnClick() },
-                        button2OnClick = { viewModel.button2OnClick() },
+                        button1OnClick = { viewModel.showToast() },
+                        button2OnClick = {
+                            viewModel.navigateNext()
+                        },
+                        button3OnClick = {
+                            scope.launch {
+                                viewModel.events.collect { event ->
+                                    Log.d(TAG, "collect2: $event")
+                                }
+                            }
+
+                        },
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -71,6 +101,7 @@ class MainActivity : ComponentActivity() {
 fun MainView(
     button1OnClick: () -> Unit,
     button2OnClick: () -> Unit,
+    button3OnClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -90,6 +121,14 @@ fun MainView(
         ) {
             Text("Button 2")
         }
+        Spacer(modifier = Modifier.height(10.dp))
+
+        Button(
+            onClick = button3OnClick
+        ) {
+            Text("Button 3")
+        }
+
 
 
 
@@ -102,7 +141,8 @@ fun MainViewPreview() {
     KotlinFlowAndroidTheme {
         MainView(
             button1OnClick = { },
-            button2OnClick = { }
+            button2OnClick = { },
+            button3OnClick = { }
         )
     }
 }

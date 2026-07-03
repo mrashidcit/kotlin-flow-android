@@ -23,7 +23,7 @@ fun PostListScreen(
     navigateNext: () -> Unit,
 ) {
 
-    val postsState by viewModel.postsState.collectAsStateWithLifecycle()
+    // val postState by viewModel.postState.collectAsStateWithLifecycle()
 
 
     Column(
@@ -31,6 +31,8 @@ fun PostListScreen(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        Text("Post Listing")
+        /**
         Button(
             onClick = navigateNext
         ) {
@@ -55,6 +57,7 @@ fun PostListScreen(
             Text("Stop Collector")
         }
         Spacer(modifier = Modifier.height(6.dp))
+        */
 
 
     }

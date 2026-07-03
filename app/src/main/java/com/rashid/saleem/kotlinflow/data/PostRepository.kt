@@ -17,12 +17,12 @@ class PostRepository {
 
         emit(dummyPosts)
 
-//        while(true) {
-//            delay(5000L)
-//            // Getting data after every 5 seconds from Socket
-//            // When data received then do some processing on it
-//            // and Emit data in flow
-//        }
+        while(true) {
+            delay(5000L)
+            // Getting data after every 5 seconds from Socket
+            // When data received then do some processing on it
+            // and Emit data in flow
+        }
 
     }.onCompletion {
         Log.d(TAG, "getPosts: Producer Stopped")

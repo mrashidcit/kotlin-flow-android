@@ -21,30 +21,6 @@ class PostListViewModel: ViewModel() {
 
     val repository: PostRepository = PostRepository.getInstance()
 
-    // private val _postState = MutableStateFlow<List<PostModel>>(emptyList())
-    val postState: SharedFlow<List<PostModel>> = repository
-        .getPosts()
-//        .stateIn(
-//            scope = viewModelScope,
-//            started = SharingStarted.Lazily,
-//            initialValue = emptyList()
-//        )
-        .shareIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000L),
-            replay = 1
-        )
-
-    init {
-
-//        viewModelScope.launch {
-//            repository
-//                .getPosts()
-//                .collect { posts ->
-//                    _postState.value = posts
-//                }
-//        }
-    }
 
 
 

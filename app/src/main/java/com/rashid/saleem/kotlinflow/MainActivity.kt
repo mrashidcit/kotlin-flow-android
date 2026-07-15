@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
@@ -41,79 +42,27 @@ class MainActivity : ComponentActivity() {
 
     private val viewModel: MainViewModel by viewModels()
 
-    fun getNumbers(): Flow<Int> {
-        return flow {
-            emit(1)
-            emit(2)
-            emit(3)
-        }
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        viewModel.fetchMessages()
-
-
-        lifecycleScope.launch {
-            getNumbers().collect { value ->
-                Log.d(TAG, "onCreate: $value")
-            }
-        }
+        viewModel.test()
 
         enableEdgeToEdge()
         setContent {
 
-//            val scope = rememberCoroutineScope()
-//            LaunchedEffect(true) {
-//                viewModel.events.collect { event ->
-//                    Log.d(TAG, "collect1: $event")
-//                }
-//            }
-
             KotlinFlowAndroidTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
 
-                    val navController = rememberNavController()
 
-                    Box(
-                        modifier = Modifier.padding(innerPadding)
-                    ) {
-                        NavHost(
-                            navController = navController,
-                            startDestination = AppScreen.PostList
-                        ) {
-                            composable<AppScreen.PostList> {
-                                PostListScreen(
-                                    navigateNext = {
-                                        navController.navigate(AppScreen.PostDetail(3))
-                                    }
-                                )
-                            }
-
-                            composable<AppScreen.PostDetail> {
-                                 PostDetailScreen()
-                            }
-                        }
-                    }
-
-                    /**
                     MainView(
-                    button1OnClick = { viewModel.showToast() },
-                    button2OnClick = {
-                    viewModel.navigateNext()
-                    },
-                    button3OnClick = {
-                    scope.launch {
-                    viewModel.events.collect { event ->
-                    Log.d(TAG, "collect2: $event")
-                    }
-                    }
-
-                    },
-                    modifier = Modifier.padding(innerPadding)
+                        searchQuery = "",
+                        button1OnClick = { },
+                        button2OnClick = { },
+                        button3OnClick = { },
+                        searchOnValueChange = { },
+                        modifier = Modifier.padding(innerPadding)
                     )
-                     */
                 }
             }
         }
@@ -122,9 +71,11 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainView(
+    searchQuery: String,
     button1OnClick: () -> Unit,
     button2OnClick: () -> Unit,
     button3OnClick: () -> Unit,
+    searchOnValueChange: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -132,6 +83,12 @@ fun MainView(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+
+        TextField(
+            value = searchQuery,
+            onValueChange = searchOnValueChange
+        )
+        Spacer(modifier = Modifier.height(6.dp))
         Button(
             onClick = button1OnClick
         ) {
@@ -161,9 +118,11 @@ fun MainView(
 fun MainViewPreview() {
     KotlinFlowAndroidTheme {
         MainView(
+            searchQuery = "",
             button1OnClick = { },
             button2OnClick = { },
-            button3OnClick = { }
+            button3OnClick = { },
+            searchOnValueChange = { }
         )
     }
 }

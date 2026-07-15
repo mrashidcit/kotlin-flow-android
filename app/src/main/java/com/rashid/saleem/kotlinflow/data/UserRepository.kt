@@ -15,11 +15,11 @@ class UserRepository {
         )
     }
 
-    fun getUsers(): Flow<List<User>> = flow {
+    fun getUsersList(): Flow<List<User>> = flow {
         emit(dummyUsers)
     }
 
-    fun getUsersNotList(): Flow<User> = flow {
+    fun getUsers(): Flow<User> = flow {
         dummyUsers.onEach { user ->
             emit(user)
         }

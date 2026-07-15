@@ -39,6 +39,8 @@ class MainViewModel: ViewModel() {
 
 
 
+    fun test() { }
+
 
 
 

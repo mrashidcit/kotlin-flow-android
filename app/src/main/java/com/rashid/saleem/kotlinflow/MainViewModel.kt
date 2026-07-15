@@ -37,84 +37,10 @@ class MainViewModel: ViewModel() {
     val events: SharedFlow<UiEvent> = _events.asSharedFlow()
 
 
-    init {
-
-        /**
-        viewModelScope.launch {
-            counterRepository
-                .getCounter()
-                .retry(3) { ex ->
-                    Log.d(TAG, "counter: Retry")
-                    ex is TimeoutException
-                }
-                .catch { ex ->
-                    Log.e(TAG, ex.message, ex)
-                    emit(-1)
-                }
-                .collect { value ->
-                    Log.d(TAG, "counter: $value")
-
-                }
-        }
-        */
-
-    }
-
-    fun button1OnClick() = viewModelScope.launch {
-        counterRepository
-            .getCounter()
-            .onCompletion {
-                Log.d(TAG, "button1OnClick: onCompletion")
-            }
-            .collect { value ->
-                Log.d(TAG, "button1OnClick: $value")
-            }
-    }
-
-    fun button2OnClick() = viewModelScope.launch {
-        counterRepository
-            .getCounter()
-            .onCompletion {
-                Log.d(TAG, "button2OnClick: onCompletion")
-            }
-            .collect { value ->
-                Log.d(TAG, "button2OnClick: $value")
-            }
-    }
-
-    fun fetchUser() {
-        val user = userRepository.getUser()
-
-        _stateFlow.update { user }
-
-    }
-
-
-    fun showToast() = viewModelScope.launch {
-        val event = UiEvent.ShowToast("Successfully Updated!")
-        _events.emit(event)
-    }
-
-    fun navigateNext() = viewModelScope.launch {
-        val event = UiEvent.NavigateNext("Setting")
-        _events.emit(event)
-    }
-
-    fun navigateBack() = viewModelScope.launch {
-        val event = UiEvent.NavigateBack
-        _events.emit(event)
-    }
 
 
 
 
-
-    fun fetchMessages() = viewModelScope.launch {
-        // repository.triggerLiveDataTestMessages()
-
-        repository.triggerFlowTestMessages()
-
-    }
 
 }
 

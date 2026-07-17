@@ -24,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -51,16 +52,20 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
 
+            val searchQuery = viewModel.searchQuery.collectAsStateWithLifecycle()
+
             KotlinFlowAndroidTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
 
 
                     MainView(
-                        searchQuery = "",
+                        searchQuery = searchQuery.value,
                         button1OnClick = { },
                         button2OnClick = { },
                         button3OnClick = { },
-                        searchOnValueChange = { },
+                        searchOnValueChange = {
+                            viewModel._searchQuery.value = it
+                        },
                         modifier = Modifier.padding(innerPadding)
                     )
                 }

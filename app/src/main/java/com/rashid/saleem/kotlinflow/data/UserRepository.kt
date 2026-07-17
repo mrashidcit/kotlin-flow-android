@@ -25,6 +25,13 @@ class UserRepository {
         }
     }
 
+    fun searchUsers(query: String): Flow<List<User>> = flow {
+        val filteredUsers = dummyUsers.filter { user ->
+            user.name.contains(query) || user.address.contains(query)
+        }
+        emit(filteredUsers)
+    }
+
 
 }
 
